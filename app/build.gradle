@@ -16,21 +16,18 @@ android {
 
     signingConfigs {
         release {
-            def ks = System.getenv("KEYSTORE_FILE")
-            if (ks != null && new File(ks).exists()) {
-                storeFile file(ks)
-                storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias "flash"
-                keyPassword System.getenv("KEYSTORE_PASSWORD")
-            }
+            // Permanent key kept in the repo so every update installs over the old app.
+            storeFile file("flash-signing.jks")
+            storePassword "CC84Vt3912fQpN8yX2pU"
+            keyAlias "flash"
+            keyPassword "CC84Vt3912fQpN8yX2pU"
         }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            def ks = System.getenv("KEYSTORE_FILE")
-            signingConfig = (ks != null && new File(ks).exists()) ? signingConfigs.release : signingConfigs.debug
+            signingConfig = signingConfigs.release
         }
     }
 
