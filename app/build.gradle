@@ -10,8 +10,8 @@ android {
         applicationId 'com.gana.flash'
         minSdk 26
         targetSdk 34
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
-        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        versionCode = Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+        versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
     }
 
     signingConfigs {
@@ -30,7 +30,7 @@ android {
         release {
             minifyEnabled false
             def ks = System.getenv("KEYSTORE_FILE")
-            signingConfig (ks != null && new File(ks).exists()) ? signingConfigs.release : signingConfigs.debug
+            signingConfig = (ks != null && new File(ks).exists()) ? signingConfigs.release : signingConfigs.debug
         }
     }
 
